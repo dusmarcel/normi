@@ -1,6 +1,6 @@
 # normi Plugin für DokuWiki
 
-Erzeugt automatisch interne Links auf Wiki-Seiten für Artikel von EU-Rechtsakten des Gemeinsamen Europäischen Asylsystems (GEAS), EU-Primärrecht (AEUV) sowie für Paragraphen nationaler deutscher Gesetze. Normen, die das Wiki nicht führt, werden zu dejure.org, buzer.de oder gesetze-im-internet.de verlinkt.
+Erzeugt automatisch interne Links auf Wiki-Seiten für Artikel von EU-Rechtsakten des Gemeinsamen Europäischen Asylsystems (GEAS), EU-Primärrecht (AEUV), Paragraphen nationaler deutscher Gesetze sowie Artikel des Grundgesetzes. Normen, die das Wiki nicht führt, werden zu dejure.org, buzer.de oder gesetze-im-internet.de verlinkt.
 
 ## Installation
 
@@ -46,6 +46,10 @@ Wird kein Rechtsaktname genannt, versucht das Plugin, die gemeinte Norm aus dem 
 Lässt sich weder aus der Überschrift noch aus der Page-ID eine bekannte Norm ableiten, bleibt der Ausdruck unverlinkt.
 
 Vorrang vor dem Seitenkontext hat ein **nachfolgend genanntes Gesetz derselben Aufzählung**: In `nach § 12 Absatz 1 oder § 13 Absatz 1 sowie die nach § 26 Absatz 1 der Deutschsprachförderverordnung` gehören alle drei Paragraphen zur DeuFöV, ebenso in `Artikel 42 Absatz 1 oder Artikel 67 Absatz 10 der Verordnung (EU) 2024/1351` beide Artikel zur AMM-Verordnung. Voraussetzung ist, dass zwischen den Verweisen nur Bindewörter stehen (Komma, `und`, `oder`, `sowie`, `bzw.`, ggf. mit Artikel oder Präposition wie `sowie die nach`) und alle Verweise gleichartig sind (nur `§` oder nur `Artikel`). Ist die Zuordnung im Einzelfall falsch, lässt sich der Verweis mit `!` unverlinkt lassen.
+
+### Wortgrenzen
+
+Ein Rechtsaktname wird nur als ganzes Wort erkannt: Unmittelbar danach darf kein Buchstabe und keine Ziffer folgen, bei einem allein stehenden Namen (ohne Artikelangabe) auch keiner davorstehen. So bleibt das „GG“ in `ArbGG`, `SGG` oder `BVerfGG` unverlinkt, und `Art. 3 GGO` wird als eigenes Gesetz (GGO) behandelt, nicht als Art. 3 GG. Ein Bindestrich ist erlaubt (`AEUV-Vorschriften` verlinkt den AEUV). Gebeugte Formen, die nicht als Synonym hinterlegt sind (z. B. `Asylverfahrensverordnungen`), bleiben unverlinkt.
 
 ### Verlinkung unterdrücken (`!`)
 
@@ -158,10 +162,22 @@ Bei nationalen Gesetzen werden Paragraphen mit `§` (Singular) oder `§§` (Plur
 | Freizügigkeitsgesetz/EU | FreizügG/EU |
 | Ukraine-Aufenthalts-Übergangsverordnung | UkraineAufenthÜV |
 
+Das **Grundgesetz** wird dagegen mit `Artikel`/`Art.` zitiert:
+
+| Gesetz | Synonyme |
+|---|---|
+| Grundgesetz für die Bundesrepublik Deutschland | Grundgesetz, GG (die Langformen auch im Genitiv „Grundgesetzes …“) |
+
+Seine Seiten folgen dem üblichen Schema (`art._16a_grundgesetz`, Startseite `grundgesetz`). Anders als auf den Seiten der übrigen nationalen Gesetze werden bare `Artikel`-Verweise auf GG-Seiten auf das Grundgesetz bezogen (`Artikel 79 Absatz 3` auf der Seite zu Art. 1 GG → Art. 79 GG). Im Code steht es deshalb nicht in `NATIONAL_LAW_SLUGS`, sondern in `NATIONAL_ARTICLE_LAW_SLUGS`.
+
 **Beispiele:**
 
 | Wikitext | Ergebnis |
 |---|---|
+| `Art. 16a GG` | Ein Link auf Art. 16a GG |
+| `Artikel 16a Absatz 2 Satz 1 des Grundgesetzes` | Ein Link auf Art. 16a GG |
+| `Art. 1 und 20 GG` | Zwei Links (Art. 1 und Art. 20 GG) |
+| `Artikel 19 Absatz 4 des Grundgesetzes für die Bundesrepublik Deutschland` | Ein Link auf Art. 19 GG |
 | `§ 25 AufenthG` | Ein Link auf § 25 |
 | `§ 25 Abs. 1 AufenthG` | Ein Link auf § 25 |
 | `§ 3 AsylbLG` | Ein Link auf § 3 |
@@ -217,8 +233,8 @@ Führt keine der drei Seiten das Gesetz, bleibt der Verweis reiner Text (und dam
 
 **Erkannt werden:**
 
-- **Abkürzungen** mit mindestens zwei Großbuchstaben nach `§`/`Art.`: `§ 14 BGB`, `§ 5 VwVfG`, `§ 7 SGB II`, `Art. 6 GG`, `Art. 8 EMRK`, `Art. 47 GRCh`. Kürzel, die keine Gesetze sind (Gerichte, Zeitschriften, `UAbs`, `HS` usw.), sind ausgenommen.
-- **Langformen**, die in [ExternalLaws.php](ExternalLaws.php) hinterlegt sind (`PARAGRAPH_LAWS`, `ARTICLE_LAWS`): z. B. `§ 46 Absatz 2 des Strafgesetzbuches`, `§§ 47 bis 52 des Zwölften Buches Sozialgesetzbuch`, `Artikel 16a des Grundgesetzes`, `Art. 47 der Charta der Grundrechte der Europäischen Union`. Eine fehlende Langform wird dort mit Abkürzung und Beugungsformen ergänzt.
+- **Abkürzungen** mit mindestens zwei Großbuchstaben nach `§`/`Art.`: `§ 14 BGB`, `§ 5 VwVfG`, `§ 7 SGB II`, `Art. 8 EMRK`, `Art. 47 GRCh`. Kürzel, die keine Gesetze sind (Gerichte, Zeitschriften, `UAbs`, `HS` usw.), sind ausgenommen.
+- **Langformen**, die in [ExternalLaws.php](ExternalLaws.php) hinterlegt sind (`PARAGRAPH_LAWS`, `ARTICLE_LAWS`): z. B. `§ 46 Absatz 2 des Strafgesetzbuches`, `§§ 47 bis 52 des Zwölften Buches Sozialgesetzbuch`, `Artikel 8 der Europäischen Menschenrechtskonvention`, `Art. 47 der Charta der Grundrechte der Europäischen Union`. Eine fehlende Langform wird dort mit Abkürzung und Beugungsformen ergänzt.
 
 Bisher wurde etwa `§ 46 Absatz 2 Satz 2 des Strafgesetzbuches` auf einer AufenthG-Seite fälschlich auf § 46 AufenthG bezogen; jetzt zeigt der Link auf § 46 StGB.
 
@@ -227,6 +243,10 @@ Bisher wurde etwa `§ 46 Absatz 2 Satz 2 des Strafgesetzbuches` auf einer Aufent
 ## Vorschau beim Überfahren
 
 Bleibt der Mauszeiger kurz (0,5 s) auf einem von normi erzeugten Link stehen, öffnet sich über dem Mauszeiger ein Popup mit einer Vorschau der Zielseite. Der Inhalt wird über `?do=export_xhtmlbody` geladen, also ohne Sidebar und Template. Man kann mit der Maus in das Popup wechseln, um darin zu scrollen oder Links anzuklicken; `Esc` schließt es. Die Vorschau erscheint nur bei Links auf existierende Seiten und nicht auf reinen Touch-Geräten.
+
+## Bezeichnungen auf anderen Websites
+
+`EXTERNAL_IDS` in `syntax.php` hält fest, unter welcher Bezeichnung ein Rechtsakt auf gesetze-im-internet.de, dejure.org, buzer.de, GEAS-Gesetz.de, GEAS-Tool und NaNo geführt wird (z. B. `aufenthg_2004`, `AufenthG`, `qualvo`, `StatusVO`). normi selbst verwendet die Tabelle nicht; das Plugin navinormi verlinkt damit auf Normseiten und Inhaltsverzeichnissen dieselbe Norm auf diesen Websites.
 
 ## Lizenz
 

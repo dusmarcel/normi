@@ -14,6 +14,10 @@ class syntax_plugin_normi extends SyntaxPlugin
     // Slugs of national laws (use § not Artikel — bare Artikel refs on these pages are suppressed)
     const NATIONAL_LAW_SLUGS = ['aufenthaltsgesetz', 'asylgesetz', 'asylbewerberleistungsgesetz', 'beschäftigungsverordnung', 'aufenthaltsverordnung', 'staatsangehörigkeitsgesetz', 'verwaltungsgerichtsordnung', 'freizügigkeitsgesetz-eu', 'ukraine-aufenthalts-übergangsverordnung'];
 
+    // National laws cited with Artikel, not § (bare Artikel refs on their pages refer to themselves,
+    // so they are not in NATIONAL_LAW_SLUGS); navinormi lists them with the national laws
+    const NATIONAL_ARTICLE_LAW_SLUGS = ['grundgesetz'];
+
     /** Bare item list after "§"/"Artikel": a range ("25 bis 28") or at least two items, each possibly a range */
     const BARE_LIST = '[0-9]+[a-z]?(?: bis [0-9]+[a-z]?(?:(?:,| und| oder| sowie) [0-9]+[a-z]?(?: bis [0-9]+[a-z]?)?)*|(?:(?:,| und| oder| sowie) [0-9]+[a-z]?(?: bis [0-9]+[a-z]?)?)+)';
 
@@ -98,6 +102,10 @@ class syntax_plugin_normi extends SyntaxPlugin
             'Assoziationsratsbeschluss 1/80', 'Assoziationsratsbeschlusses 1/80',
             'ARB 1/80',
         ],
+        'grundgesetz' => [
+            'Grundgesetz für die Bundesrepublik Deutschland', 'Grundgesetzes für die Bundesrepublik Deutschland',
+            'Grundgesetzes', 'Grundgesetz', 'GG',
+        ],
         'aeuv' => [
             'Vertrag über die Arbeitsweise der Europäischen Union',
             'Vertrags über die Arbeitsweise der Europäischen Union',
@@ -158,6 +166,7 @@ class syntax_plugin_normi extends SyntaxPlugin
         'easo-verordnung'                 => 'verordnung_eu_nr._439_2010',
         'rückführungsrichtlinie'          => 'richtlinie_2008_115_eg',
         'arb-1-80'                        => 'arb-1-80',
+        'grundgesetz'                     => 'grundgesetz',
         'aeuv'                            => 'aeuv',
         'aufenthaltsgesetz'               => 'aufenthaltsgesetz',
         'asylgesetz'                      => 'asylgesetz',
@@ -168,6 +177,35 @@ class syntax_plugin_normi extends SyntaxPlugin
         'verwaltungsgerichtsordnung'      => 'verwaltungsgerichtsordnung',
         'freizügigkeitsgesetz-eu'         => 'freizügigkeitsgesetz-eu',
         'ukraine-aufenthalts-übergangsverordnung' => 'ukraine-aufenthalts-übergangsverordnung',
+    ];
+
+    // Canonical page slug => identifier of the regulation on other websites, used by
+    // the navinormi plugin to link to the same provision there (see its README)
+    const EXTERNAL_IDS = [
+        'anerkennungsverordnung'          => ['geas-gesetz' => 'qualvo', 'geas-tool' => 'StatusVO', 'nano' => 'statusvo'],
+        'asylverfahrensverordnung'        => ['geas-gesetz' => 'avfvo', 'geas-tool' => 'AsylVfVO', 'nano' => 'verfvo'],
+        'aufnahmerichtlinie'              => ['geas-gesetz' => 'aufnahmerl', 'geas-tool' => 'AufnRL', 'nano' => 'aufnahmerl'],
+        'grenzrückführungsverordnung'     => ['geas-gesetz' => 'grenzvo', 'geas-tool' => 'GrenzVO', 'nano' => 'grenzrvo'],
+        'resettlementverordnung'          => ['geas-gesetz' => 'neuansiedlung', 'geas-tool' => 'ResettlementVO', 'nano' => 'resettlementvo'],
+        'ammvo'                           => ['geas-gesetz' => 'ammvo', 'geas-tool' => 'AMMVO', 'nano' => 'ammvo'],
+        'screening-konsistenz-verordnung' => ['geas-tool' => 'Screening-FolgeVO'],
+        'screening-verordnung'            => ['geas-gesetz' => 'screeningvo', 'geas-tool' => 'ScreeningVO', 'nano' => 'screeningvo'],
+        'eurodac-verordnung'              => ['geas-gesetz' => 'eurodac', 'geas-tool' => 'EurodacVO', 'nano' => 'eurodacvo'],
+        'krisenverordnung'                => ['geas-gesetz' => 'krisenvo', 'geas-tool' => 'KrisenVO', 'nano' => 'krisenvo'],
+        'euaa-verordnung'                 => ['geas-gesetz' => 'euaavo', 'geas-tool' => 'EUAAVO'],
+        'rückführungsverordnung'          => ['geas-gesetz' => 'rueckkehrvo', 'geas-tool' => 'RückVO', 'nano' => 'rueckvo'],
+        'rückführungsrichtlinie'          => ['geas-gesetz' => 'rueckfuehrungsrl', 'geas-tool' => 'RückfRL'],
+        'grundgesetz'                     => ['gesetze-im-internet' => 'gg', 'dejure' => 'GG', 'buzer' => 'GG', 'geas-gesetz' => 'gg', 'nano' => 'gg'],
+        'aeuv'                            => ['dejure' => 'AEUV', 'geas-gesetz' => 'aeuv'],
+        'aufenthaltsgesetz'               => ['gesetze-im-internet' => 'aufenthg_2004', 'dejure' => 'AufenthG', 'buzer' => 'AufenthG', 'geas-gesetz' => 'aufenthg', 'geas-tool' => 'AufenthG', 'nano' => 'aufenthg'],
+        'asylgesetz'                      => ['gesetze-im-internet' => 'asylvfg_1992', 'dejure' => 'AsylG', 'buzer' => 'AsylG', 'geas-gesetz' => 'asylg', 'geas-tool' => 'AsylG', 'nano' => 'asylg'],
+        'asylbewerberleistungsgesetz'     => ['gesetze-im-internet' => 'asylblg', 'buzer' => 'AsylbLG', 'geas-gesetz' => 'asylblg', 'geas-tool' => 'AsylbLG', 'nano' => 'asylblg'],
+        'beschäftigungsverordnung'        => ['gesetze-im-internet' => 'beschv_2013', 'buzer' => 'BeschV', 'geas-tool' => 'BeschV', 'nano' => 'beschv'],
+        'aufenthaltsverordnung'           => ['gesetze-im-internet' => 'aufenthv', 'dejure' => 'AufenthV', 'buzer' => 'AufenthV', 'geas-tool' => 'AufenthV', 'nano' => 'aufenthv'],
+        'staatsangehörigkeitsgesetz'      => ['gesetze-im-internet' => 'stag', 'buzer' => 'StAG', 'nano' => 'stag'],
+        'verwaltungsgerichtsordnung'      => ['gesetze-im-internet' => 'vwgo', 'dejure' => 'VwGO', 'buzer' => 'VwGO', 'nano' => 'vwgo'],
+        'freizügigkeitsgesetz-eu'         => ['gesetze-im-internet' => 'freiz_gg_eu_2004', 'buzer' => 'FreizuegG-EU', 'nano' => 'freizuegg'],
+        'ukraine-aufenthalts-übergangsverordnung' => ['gesetze-im-internet' => 'ukraineaufenth_v'],
     ];
 
     // EU regulation/directive number => canonical page slug
@@ -348,7 +386,14 @@ class syntax_plugin_normi extends SyntaxPlugin
         $add = function (string $pattern) use ($mode): void {
             $this->Lexer->addSpecialPattern($pattern, $mode, 'plugin_normi');
         };
-        $artLaw = '(?:' . $artLawPattern . ')';
+        // Word boundaries around a regulation name: no letter or digit may follow ("Art. 3 GGO" is
+        // not "Art. 3 GG"; it then falls through to the external laws) and, for a standalone name,
+        // none may precede ("GG" in "ArbGG", "SGG"). Byte mode: a preceding UTF-8 continuation
+        // byte (\x80-\xBF) means a preceding umlaut, a following \xC3 a following one; a hyphen
+        // is allowed ("AEUV-Vorschriften").
+        $nameEnd = '(?![A-Za-z0-9]|\xC3)';
+        $nameStart = '(?<![A-Za-z0-9\x80-\xBF])';
+        $artLaw = '(?:' . $artLawPattern . ')' . $nameEnd;
 
         // Compound: "Artikel 3, Artikel 4 Absatz 1, ..., die Artikel 16 bis 18 der Richtlinie 2008/115/EG"
         $singleItemPat = '(?:die |den )?(?:Art\.|Artikel|Artikeln|des Artikels) [0-9]+[a-z]?(?:(?: bis [0-9]+[a-z]?)?' . $subPartsInner . ')?';
@@ -410,7 +455,7 @@ class syntax_plugin_normi extends SyntaxPlugin
         // mit Absatz 2 Nummer 1"
         $add('!?(?:des )?§(?:§)? (?:[0-9]+[a-z]?(?: bis [0-9]+[a-z]?)?(?:,| und| oder| sowie) (?=[0-9]))*+[0-9]+[a-z]?(?: bis [0-9]+[a-z]?)?(?!(?:,| und| oder| sowie) [0-9])' . $subPartsList);
 
-        $add('!?(?:' . $synonymPattern . '|' . $euPattern . ')');
+        $add('!?' . $nameStart . '(?:' . $synonymPattern . '|' . $euPattern . ')' . $nameEnd);
     }
 
     /** @inheritDoc */

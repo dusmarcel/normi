@@ -86,7 +86,6 @@ class ExternalLaws
 
     /** Laws cited with "Art."/"Artikel" (same structure as PARAGRAPH_LAWS). */
     const ARTICLE_LAWS = [
-        'GG'   => ['Grundgesetz', 'Grundgesetzes', 'Grundgesetzes für die Bundesrepublik Deutschland', 'Grundgesetz für die Bundesrepublik Deutschland'],
         'EMRK' => ['Europäische Menschenrechtskonvention', 'Europäischen Menschenrechtskonvention',
                    'Konvention zum Schutze der Menschenrechte und Grundfreiheiten', 'Konvention zum Schutz der Menschenrechte und Grundfreiheiten'],
         'GRCh' => ['Charta der Grundrechte der Europäischen Union', 'Grundrechtecharta', 'GRC', 'EUGrCh', 'GrCh', 'GrCH'],
@@ -198,7 +197,7 @@ class ExternalLaws
         $end = self::RE_END;
         $abbr = '(?!(?:UA|UAbs|HS|Hs|EU|EG|VO|RL|ARB)' . $end . ')' . self::abbreviationShape() . $end;
         if ($article) {
-            return '(?:Vertrags? über die Europäische Union|Charta der Grundrechte der Europäischen Union|Grundgesetz(?:es)?)'
+            return '(?:Vertrags? über die Europäische Union|Charta der Grundrechte der Europäischen Union)'
                 . $end . '|' . $abbr;
         }
         $u = self::RE_UPPER;
