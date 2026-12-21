@@ -12,7 +12,7 @@ use dokuwiki\plugin\normi\ExternalLaws;
 class syntax_plugin_normi extends SyntaxPlugin
 {
     // Slugs of national laws (use § not Artikel — bare Artikel refs on these pages are suppressed)
-    const NATIONAL_LAW_SLUGS = ['aufenthaltsgesetz', 'asylgesetz', 'asylbewerberleistungsgesetz', 'beschäftigungsverordnung', 'aufenthaltsverordnung', 'staatsangehörigkeitsgesetz', 'verwaltungsgerichtsordnung', 'freizügigkeitsgesetz-eu', 'ukraine-aufenthalts-übergangsverordnung'];
+    const NATIONAL_LAW_SLUGS = ['aufenthaltsgesetz', 'asylgesetz', 'asylbewerberleistungsgesetz', 'verwaltungsverfahrensgesetz', 'beschäftigungsverordnung', 'aufenthaltsverordnung', 'staatsangehörigkeitsgesetz', 'verwaltungsgerichtsordnung', 'freizügigkeitsgesetz-eu', 'ukraine-aufenthalts-übergangsverordnung'];
 
     // National laws cited with Artikel, not § (bare Artikel refs on their pages refer to themselves,
     // so they are not in NATIONAL_LAW_SLUGS); navinormi lists them with the national laws
@@ -73,6 +73,12 @@ class syntax_plugin_normi extends SyntaxPlugin
         'rückführungsverordnung' => [
             'Rückführungsverordnung', 'RückführungsVO',
         ],
+        'visakodex' => [
+            'Visakodex', 'EU-Visakodex', 'Visakodex-Verordnung',
+        ],
+        'schengener-grenzkodex' => [
+            'Schengener Grenzkodex', 'SGK',
+        ],
         'aufnahmerichtlinie-2013' => [
             'Aufnahmerichtlinie 2013', 'AufnahmeRL 2013',
         ],
@@ -120,6 +126,9 @@ class syntax_plugin_normi extends SyntaxPlugin
         'asylbewerberleistungsgesetz' => [
             'Asylbewerberleistungsgesetzes', 'Asylbewerberleistungsgesetz', 'AsylbLG',
         ],
+        'verwaltungsverfahrensgesetz' => [
+            'Verwaltungsverfahrensgesetzes', 'Verwaltungsverfahrensgesetz', 'VwVfG',
+        ],
         'beschäftigungsverordnung' => [
             'Beschäftigungsverordnung', 'BeschV',
         ],
@@ -158,6 +167,8 @@ class syntax_plugin_normi extends SyntaxPlugin
         'krisenverordnung'                => 'verordnung_eu_2024_1359',
         'euaa-verordnung'                 => 'verordnung_eu_2021_2303',
         'rückführungsverordnung'          => 'verordnung_eu_2026_2280',
+        'visakodex'                       => 'verordnung_eg_nr._810_2009',
+        'schengener-grenzkodex'           => 'verordnung_eu_2016_399',
         'aufnahmerichtlinie-2013'         => 'richtlinie_2013_33_eu',
         'qualifikationsrichtlinie'        => 'richtlinie_2011_95_eu',
         'asylverfahrensrichtlinie'        => 'richtlinie_2013_32_eu',
@@ -171,6 +182,7 @@ class syntax_plugin_normi extends SyntaxPlugin
         'aufenthaltsgesetz'               => 'aufenthaltsgesetz',
         'asylgesetz'                      => 'asylgesetz',
         'asylbewerberleistungsgesetz'     => 'asylbewerberleistungsgesetz',
+        'verwaltungsverfahrensgesetz'     => 'verwaltungsverfahrensgesetz',
         'beschäftigungsverordnung'        => 'beschäftigungsverordnung',
         'aufenthaltsverordnung'           => 'aufenthaltsverordnung',
         'staatsangehörigkeitsgesetz'      => 'staatsangehörigkeitsgesetz',
@@ -222,7 +234,9 @@ class syntax_plugin_normi extends SyntaxPlugin
         '2024/1359' => 'krisenverordnung',
         '2021/2303' => 'euaa-verordnung',
         '2026/2280' => 'rückführungsverordnung',
-        // Old regulation format: (EU) Nr. NNNN/YYYY
+        '2016/399'  => 'schengener-grenzkodex',
+        // Old regulation format: (EU)/(EG) Nr. NNNN/YYYY
+        '810/2009'  => 'visakodex',
         '604/2013'  => 'dublin-iii-verordnung',
         '603/2013'  => 'eurodac-verordnung-2013',
         '439/2010'  => 'easo-verordnung',
@@ -295,9 +309,9 @@ class syntax_plugin_normi extends SyntaxPlugin
             $synonyms = array_merge($synonyms, $terms);
         }
         $synonymPattern = self::buildTrieAlternation($synonyms);
-        // Covers: new (EU) YYYY/NNNN, old (EU) Nr. NNNN/YYYY, old directive YYYY/NN/EU or /EG or without suffix,
-        // and bare (EU) YYYY/NNNN or (EU) Nr. NNNN/YYYY (e.g. items of a "Verordnungen ... (EU) 2024/1347, ..." list)
-        $euPattern = '(?:(?:Verordnung|Richtlinie) \(EU\) (?:Nr\. )?[0-9]+\/[0-9]+|Richtlinie [0-9]{4}\/[0-9]+(?:\/(?:EU|EG))?|\(EU\) (?:Nr\. )?[0-9]+\/[0-9]+)';
+        // Covers: new (EU) YYYY/NNNN, old (EU)/(EG) Nr. NNNN/YYYY, old directive YYYY/NN/EU or /EG or without suffix,
+        // and bare (EU)/(EG) YYYY/NNNN or Nr. NNNN/YYYY (e.g. items of a numbered legal-act list)
+        $euPattern = '(?:(?i:Verordnung|Richtlinie) \(E[UG]\) (?:Nr\. )?[0-9]+\/[0-9]+|Richtlinie [0-9]{4}\/[0-9]+(?:\/(?:EU|EG))?|\(E[UG]\) (?:Nr\. )?[0-9]+\/[0-9]+)';
 
         // Absatz/Unterabsatz value list: "1", "1 bis 3", "1, 2 und 4", "2 bis 4 oder 6". Kept as
         // short as possible — it occurs about 45 times in the Lexer's combined regex (PCRE size limit).
@@ -356,6 +370,11 @@ class syntax_plugin_normi extends SyntaxPlugin
 
         $nationalSynonyms = [];
         foreach (self::NATIONAL_LAW_SLUGS as $slug) {
+            // ExternalLaws handles these forms so the NRW suffix/full title is matched before
+            // the shared federal name can be treated as a prefix.
+            if ($slug === 'verwaltungsverfahrensgesetz') {
+                continue;
+            }
             $nationalSynonyms = array_merge($nationalSynonyms, self::REGULATIONS[$slug]);
         }
         // Laws without pages in this wiki (linked to dejure.org/buzer.de/gesetze-im-internet.de):
@@ -831,16 +850,16 @@ class syntax_plugin_normi extends SyntaxPlugin
     private function resolveWikiRegulation(string $term): ?string
     {
         // New format: (EU) YYYY/NNNN
-        if (preg_match('/^(?:Verordnung|Richtlinie) \(EU\) ([0-9]{4}\/[0-9]+)$/', $term, $eu)) {
+        if (preg_match('/^(?:Verordnung|Richtlinie) \(EU\) ([0-9]{4}\/[0-9]+)$/i', $term, $eu)) {
             return self::EU_NUMBERS[$eu[1]] ?? null;
         }
-        // Old regulation format: (EU) Nr. NNNN/YYYY
-        if (preg_match('/^(?:Verordnung|Richtlinie) \(EU\) Nr\. ([0-9]+\/[0-9]{4})$/', $term, $eu)) {
+        // Old regulation format: (EU)/(EG) Nr. NNNN/YYYY
+        if (preg_match('/^(?:Verordnung|Richtlinie) \(E[UG]\) Nr\. ([0-9]+\/[0-9]{4})$/i', $term, $eu)) {
             return self::EU_NUMBERS[$eu[1]] ?? null;
         }
-        // Bare (EU) YYYY/NNNN or (EU) Nr. NNNN/YYYY without a "Verordnung"/"Richtlinie" prefix
+        // Bare (EU)/(EG) YYYY/NNNN or Nr. NNNN/YYYY without a "Verordnung"/"Richtlinie" prefix
         // (e.g. items of a "Verordnungen ... 1. (EU) 2024/1347, 2. (EU) 2024/1348, ..." list)
-        if (preg_match('/^\(EU\) (?:Nr\. ([0-9]+\/[0-9]{4})|([0-9]{4}\/[0-9]+))$/', $term, $eu)) {
+        if (preg_match('/^\(E[UG]\) (?:Nr\. ([0-9]+\/[0-9]{4})|([0-9]{4}\/[0-9]+))$/i', $term, $eu)) {
             $number = $eu[1] !== '' ? $eu[1] : $eu[2];
             return self::EU_NUMBERS[$number] ?? null;
         }
@@ -966,10 +985,16 @@ class syntax_plugin_normi extends SyntaxPlugin
         }
         global $ID;
         $title = $ID ? (p_get_metadata($ID, 'title') ?? '') : '';
+        $isNrwVwVfG = preg_match(
+            '/(?:Verwaltungsverfahrensgesetz(?:es)? (?:für das Land )?Nordrhein-Westfalen'
+            . '|Verwaltungsverfahrensgesetz(?:es)? NRW|VwVfG NRW)/i',
+            $title
+        );
         $bestSlug = null;
         $bestLen = 0;
         foreach (self::REGULATIONS as $slug => $synonyms) {
             if ($slug === '__current__') continue;
+            if ($slug === 'verwaltungsverfahrensgesetz' && $isNrwVwVfG) continue;
             foreach ($synonyms as $synonym) {
                 $len = mb_strlen($synonym);
                 if ($len > $bestLen && mb_stripos($title, $synonym) !== false) {

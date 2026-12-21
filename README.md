@@ -1,6 +1,6 @@
 # normi Plugin für DokuWiki
 
-Erzeugt automatisch interne Links auf Wiki-Seiten für Artikel von EU-Rechtsakten des Gemeinsamen Europäischen Asylsystems (GEAS), EU-Primärrecht (AEUV), Paragraphen nationaler deutscher Gesetze sowie Artikel des Grundgesetzes. Normen, die das Wiki nicht führt, werden zu dejure.org, buzer.de oder gesetze-im-internet.de verlinkt.
+Erzeugt automatisch interne Links auf Wiki-Seiten für Artikel von EU-Rechtsakten des Gemeinsamen Europäischen Asylsystems (GEAS), EU-Primärrecht (AEUV) und des Grundgesetzes sowie für Paragraphen nationaler deutscher Gesetze. Normen, die das Wiki nicht führt, werden zu dejure.org, buzer.de oder gesetze-im-internet.de verlinkt. Explizit als NRW-Landesrecht gekennzeichnete Zitate führen direkt zum amtlichen Gesetzestext auf RECHT.NRW.
 
 ## Installation
 
@@ -90,6 +90,9 @@ EU-Richtlinien im alten Format `Richtlinie YYYY/NN/EG` (z. B. `Artikel 13 der Ri
 | `Artikel 25 bis 28 und 34` | Drei Links (Art. 25, 28 und 34; Norm aus Seitentitel) |
 | `Artikel 23 Absatz 2 Unterabsatz 1 Buchstaben a b und c` | Ein Link auf Art. 23 |
 | `Artikel 78 AEUV` | Ein Link auf Art. 78 |
+| `Art. 4 Visakodex` | Ein Link auf Art. 4 des Visakodex |
+| `Art. 5 SGK` | Ein Link auf Art. 5 des Schengener Grenzkodex |
+| `Art. 5 VERORDNUNG (EU) 2016/399` | Ein Link auf Art. 5 des Schengener Grenzkodex |
 | `!Art. 5 Anerkennungsverordnung` | Kein Link, reiner Text (Verlinkung unterdrückt) |
 
 ## Unterstützte Rechtsakte
@@ -122,6 +125,8 @@ Auch ein nacktes `(EU) 2024/1347` ohne vorangestelltes „Verordnung"/„Richtli
 | Rechtsakt | Synonyme |
 |---|---|
 | Rückführungsverordnung (EU) 2026/2280 | RückführungsVO |
+| Verordnung (EG) Nr. 810/2009 (Visakodex) | Visakodex, EU-Visakodex, Visakodex-Verordnung |
+| Verordnung (EU) 2016/399 (Schengener Grenzkodex) | Schengener Grenzkodex, SGK |
 | Assoziationsratsbeschluss EWG – Türkei Nr. 1/80 | ARB 1/80, Assoziationsratsbeschluss 1/80 (die Langformen auch im Genitiv „Assoziationsratsbeschlusses …“) |
 
 ### Ältere Rechtsakte (GEAS-System bis 2024)
@@ -155,6 +160,7 @@ Bei nationalen Gesetzen werden Paragraphen mit `§` (Singular) oder `§§` (Plur
 | Aufenthaltsgesetz | AufenthG |
 | Asylgesetz | AsylG |
 | Asylbewerberleistungsgesetz | AsylbLG |
+| Verwaltungsverfahrensgesetz (Bund) | VwVfG |
 | Beschäftigungsverordnung | BeschV |
 | Aufenthaltsverordnung | AufenthV |
 | Staatsangehörigkeitsgesetz | StAG |
@@ -181,6 +187,7 @@ Seine Seiten folgen dem üblichen Schema (`art._16a_grundgesetz`, Startseite `gr
 | `§ 25 AufenthG` | Ein Link auf § 25 |
 | `§ 25 Abs. 1 AufenthG` | Ein Link auf § 25 |
 | `§ 3 AsylbLG` | Ein Link auf § 3 |
+| `§ 3 VwVfG` | Ein Link auf § 3 des Bundes-Verwaltungsverfahrensgesetzes |
 | `§§ 25, 26 AufenthG` | Zwei Links |
 | `§§ 25 bis 27 AufenthG` | Zwei Links (§ 25 und § 27), „bis" als Klartext |
 | `des § 3 Abs. 1 AufenthG` | Ein Link auf § 3 (Genitiv-Präfix) |
@@ -217,24 +224,38 @@ Da jeweils zwei Fassungen existieren (2013 und 2024), wird die Version über die
 
 `Art. 5 Anerkennungsverordnung` verlinkt auf die Wiki-Seite `art._5_anerkennungsverordnung`.
 
-Für Rechtsakte im alten „(EU) Nr. NNNN/YYYY"-Format enthält der Seitenname `_nr._`, z. B. verlinkt `Art. 13 Dublin-III-Verordnung` auf `art._13_dublin-iii-verordnung`. Die Startseite des Rechtsakts lautet entsprechend `verordnung_eu_nr._604_2013`.
+Für Rechtsakte im alten „(EU)/(EG) Nr. NNNN/YYYY"-Format enthält der Seitenname `_nr._`, z. B. verlinkt `Art. 13 Dublin-III-Verordnung` auf `art._13_dublin-iii-verordnung`. Der Visakodex wird entsprechend über `verordnung_eg_nr._810_2009` angesteuert.
 
 Für alte Richtlinien im Format „YYYY/NN/EU" steht die Jahreszahl am Anfang, z. B. `richtlinie_2013_33_eu`.
 
 ## Normen ohne Wiki-Seite
 
-Verweise auf Gesetze, die das Wiki nicht führt, verlinkt normi extern — in dieser Reihenfolge auf die erste Seite, die das Gesetz führt:
+Verweise auf Bundesgesetze, die das Wiki nicht führt, verlinkt normi extern — in dieser Reihenfolge auf die erste Seite, die das Gesetz führt:
 
 1. **dejure.org**, z. B. `https://dejure.org/gesetze/StGB/46.html`
 2. **buzer.de**, z. B. `https://www.buzer.de/s1.htm?a=8&g=RBEG`
 3. **gesetze-im-internet.de** als letzte Notlösung, z. B. `https://www.gesetze-im-internet.de/vwvfg/__5.html`
 
-Führt keine der drei Seiten das Gesetz, bleibt der Verweis reiner Text (und damit für andere Plugins zugänglich). Für Gesetze, die das Wiki selbst führt, ändert sich nichts: Sie werden weiter ins Wiki verlinkt, auch wenn die Seite des Paragraphen noch fehlt (roter Link).
+NRW-Zitate mit `NRW`-Suffix, z. B. `§ 8 PolG NRW` oder `§ 3 VwVfG NRW`, sowie die ausdrücklich hinterlegten NRW-Abkürzungen `ZustAVO` und `AsylZustVO` werden ausschließlich auf **[RECHT.NRW](https://recht.nrw.de/)** aufgelöst, damit sie nicht versehentlich auf ein gleichnamiges Bundesrecht verweisen. Auch die Langformen „Verwaltungsverfahrensgesetz für das Land Nordrhein-Westfalen“, „Gesetz über die Justiz im Land Nordrhein-Westfalen“ und die beiden Verordnungstitel unten werden erkannt. Die Links führen zum stabilen Permalink der aktuellsten Rechtsfassung; RECHT.NRW bietet keine Direktlinks auf einzelne Paragraphen. Führt RECHT.NRW keine passende Landesnorm, bleibt der Verweis reiner Text. Führt keine der drei Bundesrechtsseiten ein Bundesgesetz, gilt dasselbe. Für Gesetze, die das Wiki selbst führt, ändert sich nichts: Sie werden weiter ins Wiki verlinkt, auch wenn die Seite des Paragraphen noch fehlt (roter Link).
+
+| NRW-Rechtsquelle | Erkannte Bezeichnungen |
+|---|---|
+| Verwaltungsverfahrensgesetz NRW | VwVfG NRW, Verwaltungsverfahrensgesetz NRW, Verwaltungsverfahrensgesetz für das Land Nordrhein-Westfalen |
+| Justizgesetz Nordrhein-Westfalen | JustG NRW, Justizgesetz NRW, Justizgesetz Nordrhein-Westfalen, Gesetz über die Justiz im Land Nordrhein-Westfalen |
+| Verordnung über Zuständigkeiten im Ausländerwesen | ZustAVO |
+| Verordnung über die verwaltungsgerichtlichen Zuständigkeiten für Rechtsstreitigkeiten nach dem Asylgesetz | AsylZustVO |
+
+**Beispiele:**
+
+| Zitat | Ziel |
+|---|---|
+| `§ 3 ZustAVO` | Aktuelle Fassung der ZustAVO auf RECHT.NRW |
+| `§ 3 AsylZustVO` | Aktuelle Fassung der AsylZustVO auf RECHT.NRW |
 
 **Erkannt werden:**
 
-- **Abkürzungen** mit mindestens zwei Großbuchstaben nach `§`/`Art.`: `§ 14 BGB`, `§ 5 VwVfG`, `§ 7 SGB II`, `Art. 8 EMRK`, `Art. 47 GRCh`. Kürzel, die keine Gesetze sind (Gerichte, Zeitschriften, `UAbs`, `HS` usw.), sind ausgenommen.
-- **Langformen**, die in [ExternalLaws.php](ExternalLaws.php) hinterlegt sind (`PARAGRAPH_LAWS`, `ARTICLE_LAWS`): z. B. `§ 46 Absatz 2 des Strafgesetzbuches`, `§§ 47 bis 52 des Zwölften Buches Sozialgesetzbuch`, `Artikel 8 der Europäischen Menschenrechtskonvention`, `Art. 47 der Charta der Grundrechte der Europäischen Union`. Eine fehlende Langform wird dort mit Abkürzung und Beugungsformen ergänzt.
+- **Abkürzungen** mit mindestens zwei Großbuchstaben nach `§`/`Art.`: `§ 14 BGB`, `§ 5 VwZG`, `§ 7 SGB II`, `Art. 6 GG`, `Art. 8 EMRK`, `Art. 47 GRCh`. Kürzel, die keine Gesetze sind (Gerichte, Zeitschriften, `UAbs`, `HS` usw.), sind ausgenommen.
+- **Langformen**, die in [ExternalLaws.php](ExternalLaws.php) hinterlegt sind (`PARAGRAPH_LAWS`, `ARTICLE_LAWS`): z. B. `§ 46 Absatz 2 des Strafgesetzbuches`, `§§ 47 bis 52 des Zwölften Buches Sozialgesetzbuch`, `§ 3 des Verwaltungsverfahrensgesetzes für das Land Nordrhein-Westfalen`, `Artikel 8 der Europäischen Menschenrechtskonvention`, `Art. 47 der Charta der Grundrechte der Europäischen Union`. Eine fehlende Langform wird dort mit Abkürzung und Beugungsformen ergänzt.
 
 Bisher wurde etwa `§ 46 Absatz 2 Satz 2 des Strafgesetzbuches` auf einer AufenthG-Seite fälschlich auf § 46 AufenthG bezogen; jetzt zeigt der Link auf § 46 StGB.
 
