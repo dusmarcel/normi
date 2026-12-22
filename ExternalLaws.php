@@ -532,7 +532,8 @@ class ExternalLaws
                 return ['site' => null, 'provisional' => true];
             }
 
-            [$status, , $page] = self::probe('https://recht.nrw.de' . $path, 8192);
+            // Search results omit the trailing slash required by this route; probe() does not follow redirects.
+            [$status, , $page] = self::probe('https://recht.nrw.de' . $path . '/', 8192);
             if ($status === 200
                 && preg_match('~<link rel="canonical" href="https://recht\.nrw\.de(/taxonomy/term/[0-9]+)"~i', $page, $match)) {
                 return [
