@@ -30,6 +30,15 @@ class syntax_plugin_normi extends SyntaxPlugin
     private $lexerSectionItemPattern = '';
     private $lexerSectionSepPattern = '';
 
+    // NRW names are resolved by ExternalLaws' compact lexer patterns. Keep their synonyms here
+    // for integrations such as navinormi, but exclude these slugs from the generated lexer tries.
+    const NRW_REGULATION_SLUGS = [
+        'verwaltungsverfahrensgesetz-nrw',
+        'justizgesetz-nrw',
+        'zustavo',
+        'asylzustvo',
+    ];
+
     // Canonical page slug => list of text synonyms
     const REGULATIONS = [
         'anerkennungsverordnung' => [
@@ -128,6 +137,25 @@ class syntax_plugin_normi extends SyntaxPlugin
         ],
         'verwaltungsverfahrensgesetz' => [
             'Verwaltungsverfahrensgesetzes', 'Verwaltungsverfahrensgesetz', 'VwVfG',
+        ],
+        'verwaltungsverfahrensgesetz-nrw' => [
+            'Verwaltungsverfahrensgesetz für das Land Nordrhein-Westfalen',
+            'Verwaltungsverfahrensgesetzes für das Land Nordrhein-Westfalen',
+            'Verwaltungsverfahrensgesetz NRW', 'Verwaltungsverfahrensgesetzes NRW',
+            'VwVfG NRW',
+        ],
+        'justizgesetz-nrw' => [
+            'Gesetz über die Justiz im Land Nordrhein-Westfalen',
+            'Gesetzes über die Justiz im Land Nordrhein-Westfalen',
+            'Justizgesetz Nordrhein-Westfalen', 'Justizgesetzes Nordrhein-Westfalen',
+            'Justizgesetz NRW', 'Justizgesetzes NRW', 'JustG NRW',
+        ],
+        'zustavo' => [
+            'Verordnung über Zuständigkeiten im Ausländerwesen', 'ZustAVO NRW', 'ZustAVO',
+        ],
+        'asylzustvo' => [
+            'Verordnung über die verwaltungsgerichtlichen Zuständigkeiten für Rechtsstreitigkeiten nach dem Asylgesetz',
+            'AsylZustVO NRW', 'AsylZustVO',
         ],
         'beschäftigungsverordnung' => [
             'Beschäftigungsverordnung', 'BeschV',
@@ -309,7 +337,10 @@ class syntax_plugin_normi extends SyntaxPlugin
     public function connectTo($mode)
     {
         $synonyms = [];
-        foreach (self::REGULATIONS as $terms) {
+        foreach (self::REGULATIONS as $slug => $terms) {
+            if (in_array($slug, self::NRW_REGULATION_SLUGS, true)) {
+                continue;
+            }
             $synonyms = array_merge($synonyms, $terms);
         }
         $synonymPattern = self::buildTrieAlternation($synonyms);
@@ -376,10 +407,13 @@ class syntax_plugin_normi extends SyntaxPlugin
         foreach (self::NATIONAL_LAW_SLUGS as $slug) {
             // ExternalLaws handles these forms so the NRW suffix/full title is matched before
             // the shared federal name can be treated as a prefix.
-            if ($slug === 'verwaltungsverfahrensgesetz') {
+            if (
+                $slug === 'verwaltungsverfahrensgesetz'
+                || in_array($slug, self::NRW_REGULATION_SLUGS, true)
+            ) {
                 continue;
             }
-            $nationalSynonyms = array_merge($nationalSynonyms, self::REGULATIONS[$slug] ?? []);
+            $nationalSynonyms = array_merge($nationalSynonyms, self::REGULATIONS[$slug]);
         }
         // Laws without pages in this wiki (linked to dejure.org/buzer.de/gesetze-im-internet.de):
         // known long forms plus any abbreviation-shaped token. They follow the wiki's own laws in
@@ -895,16 +929,6 @@ class syntax_plugin_normi extends SyntaxPlugin
         // Directive cited without suffix: YYYY/NN
         if (preg_match('/^Richtlinie ([0-9]{4}\/[0-9]+)$/', $term, $eu)) {
             return self::EU_NUMBERS[$eu[1]] ?? null;
-        }
-        $nrwLawSlugs = [
-            'VwVfG NRW'    => 'verwaltungsverfahrensgesetz-nrw',
-            'JustG NRW'    => 'justizgesetz-nrw',
-            'ZustAVO NRW'  => 'zustavo',
-            'AsylZustVO NRW' => 'asylzustvo',
-        ];
-        $nrwAbbreviation = ExternalLaws::resolve($term, false);
-        if ($nrwAbbreviation !== null && isset($nrwLawSlugs[$nrwAbbreviation])) {
-            return $nrwLawSlugs[$nrwAbbreviation];
         }
         foreach (self::REGULATIONS as $slug => $synonyms) {
             if (in_array($term, $synonyms, true)) {
