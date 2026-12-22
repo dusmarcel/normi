@@ -484,7 +484,7 @@ class ExternalLaws
             'https://recht.nrw.de/search-middleware/opensearch_internet/_search',
             json_encode($query)
         );
-        if ($http->status !== 200 || !is_string($response)) {
+        if ((int) $http->status !== 200 || !is_string($response)) {
             return ['site' => null, 'provisional' => true];
         }
 
