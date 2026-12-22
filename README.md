@@ -1,6 +1,6 @@
 # normi Plugin für DokuWiki
 
-Erzeugt automatisch interne Links auf Wiki-Seiten für Artikel von EU-Rechtsakten des Gemeinsamen Europäischen Asylsystems (GEAS), EU-Primärrecht (AEUV) und des Grundgesetzes sowie für Paragraphen nationaler deutscher Gesetze. Normen, die das Wiki nicht führt, werden zu dejure.org, buzer.de oder gesetze-im-internet.de verlinkt. Explizit als NRW-Landesrecht gekennzeichnete Zitate führen direkt zum amtlichen Gesetzestext auf RECHT.NRW.
+Erzeugt automatisch interne Links auf Wiki-Seiten für Artikel von EU-Rechtsakten des Gemeinsamen Europäischen Asylsystems (GEAS), EU-Primärrecht (AEUV) und des Grundgesetzes sowie für Paragraphen nationaler deutscher Gesetze. Normen, die das Wiki nicht führt, werden zu dejure.org, buzer.de, gesetze-im-internet.de oder RECHT.NRW verlinkt.
 
 ## Installation
 
@@ -168,6 +168,17 @@ Bei nationalen Gesetzen werden Paragraphen mit `§` (Singular) oder `§§` (Plur
 | Freizügigkeitsgesetz/EU | FreizügG/EU |
 | Ukraine-Aufenthalts-Übergangsverordnung | UkraineAufenthÜV |
 
+### NRW-Landesgesetze
+
+Die folgenden Landesgesetze werden wie die Bundesgesetze intern verlinkt. Ihre Hauptseiten enthalten die Gliederung und verweisen auf die Unterseiten der einzelnen Paragraphen.
+
+| Gesetz | Abkürzung |
+|---|---|
+| Verwaltungsverfahrensgesetz für das Land Nordrhein-Westfalen | VwVfG NRW |
+| Gesetz über die Justiz im Land Nordrhein-Westfalen | JustG NRW, Justizgesetz NRW |
+| Verordnung über Zuständigkeiten im Ausländerwesen | ZustAVO |
+| Verordnung über die verwaltungsgerichtlichen Zuständigkeiten für Rechtsstreitigkeiten nach dem Asylgesetz | AsylZustVO |
+
 Das **Grundgesetz** wird dagegen mit `Artikel`/`Art.` zitiert:
 
 | Gesetz | Synonyme |
@@ -188,6 +199,8 @@ Seine Seiten folgen dem üblichen Schema (`art._16a_grundgesetz`, Startseite `gr
 | `§ 25 Abs. 1 AufenthG` | Ein Link auf § 25 |
 | `§ 3 AsylbLG` | Ein Link auf § 3 |
 | `§ 3 VwVfG` | Ein Link auf § 3 des Bundes-Verwaltungsverfahrensgesetzes |
+| `§ 3 VwVfG NRW` | Ein Link auf § 3 des nordrhein-westfälischen Verwaltungsverfahrensgesetzes |
+| `§ 3 ZustAVO` | Ein Link auf § 3 der ZustAVO |
 | `§§ 25, 26 AufenthG` | Zwei Links |
 | `§§ 25 bis 27 AufenthG` | Zwei Links (§ 25 und § 27), „bis" als Klartext |
 | `des § 3 Abs. 1 AufenthG` | Ein Link auf § 3 (Genitiv-Präfix) |

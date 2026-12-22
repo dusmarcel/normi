@@ -12,7 +12,7 @@ use dokuwiki\plugin\normi\ExternalLaws;
 class syntax_plugin_normi extends SyntaxPlugin
 {
     // Slugs of national laws (use § not Artikel — bare Artikel refs on these pages are suppressed)
-    const NATIONAL_LAW_SLUGS = ['aufenthaltsgesetz', 'asylgesetz', 'asylbewerberleistungsgesetz', 'verwaltungsverfahrensgesetz', 'beschäftigungsverordnung', 'aufenthaltsverordnung', 'staatsangehörigkeitsgesetz', 'verwaltungsgerichtsordnung', 'freizügigkeitsgesetz-eu', 'ukraine-aufenthalts-übergangsverordnung'];
+    const NATIONAL_LAW_SLUGS = ['aufenthaltsgesetz', 'asylgesetz', 'asylbewerberleistungsgesetz', 'verwaltungsverfahrensgesetz', 'verwaltungsverfahrensgesetz-nrw', 'justizgesetz-nrw', 'zustavo', 'asylzustvo', 'beschäftigungsverordnung', 'aufenthaltsverordnung', 'staatsangehörigkeitsgesetz', 'verwaltungsgerichtsordnung', 'freizügigkeitsgesetz-eu', 'ukraine-aufenthalts-übergangsverordnung'];
 
     // National laws cited with Artikel, not § (bare Artikel refs on their pages refer to themselves,
     // so they are not in NATIONAL_LAW_SLUGS); navinormi lists them with the national laws
@@ -129,6 +129,25 @@ class syntax_plugin_normi extends SyntaxPlugin
         'verwaltungsverfahrensgesetz' => [
             'Verwaltungsverfahrensgesetzes', 'Verwaltungsverfahrensgesetz', 'VwVfG',
         ],
+        'verwaltungsverfahrensgesetz-nrw' => [
+            'Verwaltungsverfahrensgesetz für das Land Nordrhein-Westfalen',
+            'Verwaltungsverfahrensgesetzes für das Land Nordrhein-Westfalen',
+            'Verwaltungsverfahrensgesetz NRW', 'Verwaltungsverfahrensgesetzes NRW',
+            'VwVfG NRW',
+        ],
+        'justizgesetz-nrw' => [
+            'Gesetz über die Justiz im Land Nordrhein-Westfalen',
+            'Gesetzes über die Justiz im Land Nordrhein-Westfalen',
+            'Justizgesetz Nordrhein-Westfalen', 'Justizgesetzes Nordrhein-Westfalen',
+            'Justizgesetz NRW', 'Justizgesetzes NRW', 'JustG NRW',
+        ],
+        'zustavo' => [
+            'Verordnung über Zuständigkeiten im Ausländerwesen', 'ZustAVO NRW', 'ZustAVO',
+        ],
+        'asylzustvo' => [
+            'Verordnung über die verwaltungsgerichtlichen Zuständigkeiten für Rechtsstreitigkeiten nach dem Asylgesetz',
+            'AsylZustVO NRW', 'AsylZustVO',
+        ],
         'beschäftigungsverordnung' => [
             'Beschäftigungsverordnung', 'BeschV',
         ],
@@ -183,6 +202,10 @@ class syntax_plugin_normi extends SyntaxPlugin
         'asylgesetz'                      => 'asylgesetz',
         'asylbewerberleistungsgesetz'     => 'asylbewerberleistungsgesetz',
         'verwaltungsverfahrensgesetz'     => 'verwaltungsverfahrensgesetz',
+        'verwaltungsverfahrensgesetz-nrw' => 'verwaltungsverfahrensgesetz-nrw',
+        'justizgesetz-nrw'                => 'justizgesetz-nrw',
+        'zustavo'                         => 'zustavo',
+        'asylzustvo'                      => 'asylzustvo',
         'beschäftigungsverordnung'        => 'beschäftigungsverordnung',
         'aufenthaltsverordnung'           => 'aufenthaltsverordnung',
         'staatsangehörigkeitsgesetz'      => 'staatsangehörigkeitsgesetz',
@@ -821,6 +844,14 @@ class syntax_plugin_normi extends SyntaxPlugin
         }
 
         if (preg_match('~^(?:' . ExternalLaws::standalonePattern() . ')$~', $match)) {
+            $slug = $this->resolveWikiRegulation($match);
+            if ($slug !== null) {
+                return [
+                    'match'      => $match,
+                    'article'    => null,
+                    'regulation' => $slug,
+                ];
+            }
             $abbr = ExternalLaws::resolve($match, false);
             return [
                 'match'      => $match,
