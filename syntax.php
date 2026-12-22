@@ -474,7 +474,7 @@ class syntax_plugin_normi extends SyntaxPlugin
         // mit Absatz 2 Nummer 1"
         $add('!?(?:des )?§(?:§)? (?:[0-9]+[a-z]?(?: bis [0-9]+[a-z]?)?(?:,| und| oder| sowie) (?=[0-9]))*+[0-9]+[a-z]?(?: bis [0-9]+[a-z]?)?(?!(?:,| und| oder| sowie) [0-9])' . $subPartsList);
 
-        $add('!?' . $nameStart . '(?:' . $synonymPattern . '|' . $euPattern . ')' . $nameEnd);
+        $add('!?' . $nameStart . '(?:' . ExternalLaws::standalonePattern() . '|' . $synonymPattern . '|' . $euPattern . ')' . $nameEnd);
     }
 
     /** @inheritDoc */
@@ -817,6 +817,15 @@ class syntax_plugin_normi extends SyntaxPlugin
                 'match'      => $match,
                 'article'    => strtolower($m[1]),
                 'regulation' => '__current__',
+            ];
+        }
+
+        if (preg_match('~^(?:' . ExternalLaws::standalonePattern() . ')$~', $match)) {
+            $abbr = ExternalLaws::resolve($match, false);
+            return [
+                'match'      => $match,
+                'article'    => null,
+                'regulation' => $abbr === null ? null : 'ext:p:' . $abbr,
             ];
         }
 
@@ -1179,8 +1188,8 @@ class syntax_plugin_normi extends SyntaxPlugin
 
     /**
      * Link one article/§ (or, with $article null, a regulation's start page). Regulations
-     * without wiki pages ("ext:…") are linked to dejure.org, buzer.de or gesetze-im-internet.de,
-     * whichever carries the law first; if none does, the text is left unlinked.
+     * without wiki pages ("ext:…") use RECHT.NRW for state laws and dejure.org, buzer.de or
+     * gesetze-im-internet.de for federal laws; if no source carries the law, text stays unlinked.
      */
     private function normLink(Doku_Renderer $renderer, string $regulation, ?string $article, string $text): void
     {
@@ -1190,9 +1199,10 @@ class syntax_plugin_normi extends SyntaxPlugin
             return;
         }
         $url = null;
-        if ($article !== null) {
+        $externalAbbreviation = substr($regulation, 6);
+        if ($article !== null || str_ends_with($externalAbbreviation, ' NRW')) {
             $provisional = false;
-            $url = ExternalLaws::url(substr($regulation, 6), $article, $regulation[4] === 'a', $provisional);
+            $url = ExternalLaws::url($externalAbbreviation, $article ?? '', $regulation[4] === 'a', $provisional);
             if ($provisional) {
                 // A site did not answer yet: don't keep this rendering in the page cache.
                 $renderer->nocache();

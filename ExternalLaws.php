@@ -218,6 +218,26 @@ class ExternalLaws
         return $u . $l . '(?:' . $u . $l . ')+(?:\/EU)?';
     }
 
+    /** NRW law titles shared by paragraph citations and standalone references. */
+    private static function nrwLongFormsPattern(): string
+    {
+        return '(?:Verwaltungsverfahrensgesetz(?:es)? (?:für das Land Nordrhein-Westfalen|NRW)'
+            . '|Gesetz(?:es)? über die Justiz im Land Nordrhein-Westfalen'
+            . '|Justizgesetz(?:es)? (?:Nordrhein-Westfalen|NRW)'
+            . '|Verordnung über Zuständigkeiten im Ausländerwesen'
+            . '|Verordnung über die verwaltungsgerichtlichen Zuständigkeiten für Rechtsstreitigkeiten nach dem Asylgesetz)';
+    }
+
+    /**
+     * Standalone names and aliases of NRW laws, linked to the official state-law source.
+     * Kept separate from the general external-law pattern to avoid matching unrelated laws.
+     */
+    public static function standalonePattern(): string
+    {
+        $abbreviations = '(?:VwVfG|JustG) NRW|(?:ZustAVO|AsylZustVO)(?: NRW)?';
+        return '(?:' . self::nrwLongFormsPattern() . '|' . $abbreviations . ')' . self::RE_END;
+    }
+
     /**
      * Lexer pattern for the law slot of a citation without a wiki page. It only checks the
      * *shape* of the law name (the table of long forms is far too large for PCRE's limit on
@@ -237,11 +257,7 @@ class ExternalLaws
         $u = self::RE_UPPER;
         $l = self::RE_LOWER;
         // Keep the NRW name whole so it is not mistaken for federal VwVfG.
-        $nrwLongForms = '(?:Verwaltungsverfahrensgesetz(?:es)? (?:für das Land Nordrhein-Westfalen|NRW)'
-            . '|Gesetz(?:es)? über die Justiz im Land Nordrhein-Westfalen'
-            . '|Justizgesetz(?:es)? (?:Nordrhein-Westfalen|NRW)'
-            . '|Verordnung über Zuständigkeiten im Ausländerwesen'
-            . '|Verordnung über die verwaltungsgerichtlichen Zuständigkeiten für Rechtsstreitigkeiten nach dem Asylgesetz)' . $end;
+        $nrwLongForms = self::nrwLongFormsPattern() . $end;
         return
             $nrwLongForms
             . '|'

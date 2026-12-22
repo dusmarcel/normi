@@ -236,7 +236,7 @@ Verweise auf Bundesgesetze, die das Wiki nicht führt, verlinkt normi extern —
 2. **buzer.de**, z. B. `https://www.buzer.de/s1.htm?a=8&g=RBEG`
 3. **gesetze-im-internet.de** als letzte Notlösung, z. B. `https://www.gesetze-im-internet.de/vwvfg/__5.html`
 
-NRW-Zitate mit `NRW`-Suffix, z. B. `§ 8 PolG NRW` oder `§ 3 VwVfG NRW`, sowie die ausdrücklich hinterlegten NRW-Abkürzungen `ZustAVO` und `AsylZustVO` werden ausschließlich auf **[RECHT.NRW](https://recht.nrw.de/)** aufgelöst, damit sie nicht versehentlich auf ein gleichnamiges Bundesrecht verweisen. Auch die Langformen „Verwaltungsverfahrensgesetz für das Land Nordrhein-Westfalen“, „Gesetz über die Justiz im Land Nordrhein-Westfalen“ und die beiden Verordnungstitel unten werden erkannt. Die Links führen zum stabilen Permalink der aktuellsten Rechtsfassung; RECHT.NRW bietet keine Direktlinks auf einzelne Paragraphen. Führt RECHT.NRW keine passende Landesnorm, bleibt der Verweis reiner Text. Führt keine der drei Bundesrechtsseiten ein Bundesgesetz, gilt dasselbe. Für Gesetze, die das Wiki selbst führt, ändert sich nichts: Sie werden weiter ins Wiki verlinkt, auch wenn die Seite des Paragraphen noch fehlt (roter Link).
+NRW-Zitate mit `NRW`-Suffix, z. B. `§ 8 PolG NRW` oder `§ 3 VwVfG NRW`, sowie die ausdrücklich hinterlegten NRW-Abkürzungen `ZustAVO` und `AsylZustVO` werden ausschließlich auf **[RECHT.NRW](https://recht.nrw.de/)** aufgelöst, damit sie nicht versehentlich auf ein gleichnamiges Bundesrecht verweisen. Auch eigenständig genannte NRW-Normnamen und Abkürzungen werden als Ganzes erkannt und auf RECHT.NRW verlinkt. So wird etwa „Verwaltungsverfahrensgesetz NRW“ nicht mehr nur teilweise als Bundes-Verwaltungsverfahrensgesetz erkannt. Die Langformen „Verwaltungsverfahrensgesetz für das Land Nordrhein-Westfalen“, „Gesetz über die Justiz im Land Nordrhein-Westfalen“ und die beiden Verordnungstitel unten werden ebenfalls erkannt. Die Links führen zum stabilen Permalink der aktuellsten Rechtsfassung; RECHT.NRW bietet keine Direktlinks auf einzelne Paragraphen. Führt RECHT.NRW keine passende Landesnorm, bleibt der Verweis reiner Text. Führt keine der drei Bundesrechtsseiten ein Bundesgesetz, gilt dasselbe. Für Gesetze, die das Wiki selbst führt, ändert sich nichts: Sie werden weiter ins Wiki verlinkt, auch wenn die Seite des Paragraphen noch fehlt (roter Link).
 
 | NRW-Rechtsquelle | Erkannte Bezeichnungen |
 |---|---|
@@ -251,6 +251,10 @@ NRW-Zitate mit `NRW`-Suffix, z. B. `§ 8 PolG NRW` oder `§ 3 VwVfG NRW`, sowie 
 |---|---|
 | `§ 3 ZustAVO` | Aktuelle Fassung der ZustAVO auf RECHT.NRW |
 | `§ 3 AsylZustVO` | Aktuelle Fassung der AsylZustVO auf RECHT.NRW |
+| `Verwaltungsverfahrensgesetz NRW` | Aktuelle Fassung des VwVfG NRW auf RECHT.NRW |
+| `JustG NRW` | Aktuelle Fassung des Justizgesetzes NRW auf RECHT.NRW |
+| `ZustAVO` | Aktuelle Fassung der ZustAVO auf RECHT.NRW |
+| `AsylZustVO` | Aktuelle Fassung der AsylZustVO auf RECHT.NRW |
 
 **Erkannt werden:**
 
