@@ -129,25 +129,6 @@ class syntax_plugin_normi extends SyntaxPlugin
         'verwaltungsverfahrensgesetz' => [
             'Verwaltungsverfahrensgesetzes', 'Verwaltungsverfahrensgesetz', 'VwVfG',
         ],
-        'verwaltungsverfahrensgesetz-nrw' => [
-            'Verwaltungsverfahrensgesetz für das Land Nordrhein-Westfalen',
-            'Verwaltungsverfahrensgesetzes für das Land Nordrhein-Westfalen',
-            'Verwaltungsverfahrensgesetz NRW', 'Verwaltungsverfahrensgesetzes NRW',
-            'VwVfG NRW',
-        ],
-        'justizgesetz-nrw' => [
-            'Gesetz über die Justiz im Land Nordrhein-Westfalen',
-            'Gesetzes über die Justiz im Land Nordrhein-Westfalen',
-            'Justizgesetz Nordrhein-Westfalen', 'Justizgesetzes Nordrhein-Westfalen',
-            'Justizgesetz NRW', 'Justizgesetzes NRW', 'JustG NRW',
-        ],
-        'zustavo' => [
-            'Verordnung über Zuständigkeiten im Ausländerwesen', 'ZustAVO NRW', 'ZustAVO',
-        ],
-        'asylzustvo' => [
-            'Verordnung über die verwaltungsgerichtlichen Zuständigkeiten für Rechtsstreitigkeiten nach dem Asylgesetz',
-            'AsylZustVO NRW', 'AsylZustVO',
-        ],
         'beschäftigungsverordnung' => [
             'Beschäftigungsverordnung', 'BeschV',
         ],
@@ -398,7 +379,7 @@ class syntax_plugin_normi extends SyntaxPlugin
             if ($slug === 'verwaltungsverfahrensgesetz') {
                 continue;
             }
-            $nationalSynonyms = array_merge($nationalSynonyms, self::REGULATIONS[$slug]);
+            $nationalSynonyms = array_merge($nationalSynonyms, self::REGULATIONS[$slug] ?? []);
         }
         // Laws without pages in this wiki (linked to dejure.org/buzer.de/gesetze-im-internet.de):
         // known long forms plus any abbreviation-shaped token. They follow the wiki's own laws in
@@ -914,6 +895,16 @@ class syntax_plugin_normi extends SyntaxPlugin
         // Directive cited without suffix: YYYY/NN
         if (preg_match('/^Richtlinie ([0-9]{4}\/[0-9]+)$/', $term, $eu)) {
             return self::EU_NUMBERS[$eu[1]] ?? null;
+        }
+        $nrwLawSlugs = [
+            'VwVfG NRW'    => 'verwaltungsverfahrensgesetz-nrw',
+            'JustG NRW'    => 'justizgesetz-nrw',
+            'ZustAVO NRW'  => 'zustavo',
+            'AsylZustVO NRW' => 'asylzustvo',
+        ];
+        $nrwAbbreviation = ExternalLaws::resolve($term, false);
+        if ($nrwAbbreviation !== null && isset($nrwLawSlugs[$nrwAbbreviation])) {
+            return $nrwLawSlugs[$nrwAbbreviation];
         }
         foreach (self::REGULATIONS as $slug => $synonyms) {
             if (in_array($term, $synonyms, true)) {
