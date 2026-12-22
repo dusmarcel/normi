@@ -284,7 +284,7 @@ Bleibt der Mauszeiger kurz (0,5 s) auf einem von normi erzeugten Link stehen, ö
 
 ## Bezeichnungen auf anderen Websites
 
-`EXTERNAL_IDS` in `syntax.php` hält fest, unter welcher Bezeichnung ein Rechtsakt auf gesetze-im-internet.de, dejure.org, buzer.de, GEAS-Gesetz.de, GEAS-Tool und NaNo geführt wird (z. B. `aufenthg_2004`, `AufenthG`, `qualvo`, `StatusVO`). normi selbst verwendet die Tabelle nicht; das Plugin navinormi verlinkt damit auf Normseiten und Inhaltsverzeichnissen dieselbe Norm auf diesen Websites.
+`EXTERNAL_IDS` in `syntax.php` hält fest, unter welcher Bezeichnung ein Rechtsakt auf gesetze-im-internet.de, dejure.org, buzer.de, RECHT.NRW, GEAS-Gesetz.de, GEAS-Tool und NaNo geführt wird (z. B. `aufenthg_2004`, `AufenthG`, `qualvo`, `StatusVO`). normi selbst verwendet die Tabelle nicht; das Plugin navinormi verlinkt damit auf Normseiten und Inhaltsverzeichnissen dieselbe Norm auf diesen Websites.
 
 ## Lizenz
 

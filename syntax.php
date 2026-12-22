@@ -249,6 +249,10 @@ class syntax_plugin_normi extends SyntaxPlugin
         'staatsangehörigkeitsgesetz'      => ['gesetze-im-internet' => 'stag', 'buzer' => 'StAG', 'nano' => 'stag'],
         'verwaltungsgerichtsordnung'      => ['gesetze-im-internet' => 'vwgo', 'dejure' => 'VwGO', 'buzer' => 'VwGO', 'nano' => 'vwgo'],
         'freizügigkeitsgesetz-eu'         => ['gesetze-im-internet' => 'freiz_gg_eu_2004', 'buzer' => 'FreizuegG-EU', 'nano' => 'freizuegg'],
+        'verwaltungsverfahrensgesetz-nrw' => ['recht-nrw' => 'gesetz/01012025-verwaltungsverfahrensgesetz-fuer-das-land-nordrhein-westfalen', 'nano' => 'vwvfgnrw'],
+        'justizgesetz-nrw'                => ['recht-nrw' => 'gesetz/17122026-justizgesetz-nordrhein-westfalen-justg-nrw', 'nano' => 'justgnrw'],
+        'zustavo'                         => ['recht-nrw' => 'rechtsverordnung/06122024-verordnung-ueber-zustaendigkeiten-im-auslaenderwesen-zustavo', 'nano' => 'zustavo'],
+        'asylzustvo'                      => ['recht-nrw' => 'rechtsverordnung/01012025-verordnung-ueber-die-verwaltungsgerichtlichen-zustaendigkeiten-fuer', 'nano' => 'asylzustvo'],
         'ukraine-aufenthalts-übergangsverordnung' => ['gesetze-im-internet' => 'ukraineaufenth_v'],
     ];
 
